@@ -1718,5 +1718,49 @@
       observer.observe(section);
     }
   </script>
+  <script>
+  const sendBtn = document.getElementById("sendBtn");
+  const replyInput = document.getElementById("replyInput");
+  const replyStatus = document.getElementById("replyStatus");
+
+  sendBtn.addEventListener("click", async () => {
+    const message = replyInput.value.trim();
+    if (!message) {
+      replyStatus.textContent = "اكتبي أي حاجة في البوكس الأول يا نون 🤍";
+      return;
+    }
+
+    sendBtn.disabled = true;
+    sendBtn.textContent = "جاري الإرسال...";
+    replyStatus.textContent = "";
+
+    try {
+      const res = await fetch("https://formsubmit.co/ajax/myoussuf35@gmail.com", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "Accept": "application/json"
+        },
+        body: JSON.stringify({
+          _subject: "رسالة جديدة من نون 💕",
+          _template: "box",
+          "الرسالة": message
+        })
+      });
+
+      if (res.ok) {
+        replyStatus.textContent = "رسالتك وصلتلي خلاص يا حبيبتي 🤍";
+        replyInput.value = "";
+      } else {
+        replyStatus.textContent = "حصلت مشكلة بسيطة في الإرسال، جربي تاني أو انسخي الرسالة.";
+      }
+    } catch (err) {
+      replyStatus.textContent = "مفيش اتصال دلوقتي، جربي تاني أو استخدمي زرار النسخ.";
+    } finally {
+      sendBtn.disabled = false;
+      sendBtn.textContent = "ابعتي الرسالة";
+    }
+  });
+</script>
 </body>
 </html>

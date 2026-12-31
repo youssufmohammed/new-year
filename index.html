@@ -415,20 +415,15 @@
   <canvas id="bgCanvas"></canvas>
 
   <!-- =====================================================================
-       STAGE 1: SEALED ENVELOPE ("نون") WITH RICH OPENING ANIMATIONS
+       STAGE 1: SEALED BURGUNDY VELVET ENVELOPE ("نون")
        ===================================================================== -->
   <section id="stage1" class="stage stage-active min-h-screen flex flex-col items-center justify-center px-4 py-10">
-    <div class="text-center mb-10">
-      <p class="text-sm md:text-base tracking-wide text-[#ffd6a5]/90 mb-1">إلى أغلى حد عندي</p>
-      <h1 class="font-amiri text-3xl md:text-4xl font-bold sunset-title">رسالة خاصة لـ نون</h1>
-    </div>
-
-    <div id="envelopeTrigger" class="envelope-wrapper" role="button" aria-label="افتحي الظرف">
+    <div id="envelopeTrigger" class="envelope-wrapper" role="button" tabindex="0" aria-label="افتحي الظرف">
       <div class="envelope">
         <div class="envelope-light-beam"></div>
         <div class="envelope-letter-peek">
-          <span class="font-amiri text-xl font-bold">4 سنين سوا 💕</span>
-          <span class="text-xs text-[#8b2c51]/80 mt-1">رسالة من القلب لـ نون</span>
+          <span class="font-amiri text-xl font-bold text-[#7c1036]">لـ نون 💕</span>
+          <span class="text-xs text-[#7c1036]/75 mt-1">رسالة من القلب</span>
         </div>
         <div class="envelope-pocket"></div>
         <div class="envelope-bottom"></div>
@@ -440,13 +435,13 @@
       </div>
     </div>
 
-    <p class="hint-pulse mt-12 text-sm md:text-base text-[#e6cdd6] font-medium">
-      اضغطي على الظرف لفتحه
+    <p class="hint-pulse mt-8 text-sm sm:text-base text-[#ffd6a5]/90 font-medium tracking-wide">
+      اضغطي على الظرف عشان يفتح 💌
     </p>
   </section>
 
   <!-- =====================================================================
-       STAGE 2: BIRTHDAY PASSWORD GATE (MASKED / HIDDEN INPUT)
+       STAGE 2: SECRET WORD PASSWORD GATE (VISIBLE INPUT)
        ===================================================================== -->
   <section id="stage2" class="stage stage-hidden min-h-screen flex flex-col items-center justify-center px-4 py-10">
     <div id="passwordCard" class="glass-card rounded-3xl w-full max-w-md p-7 sm:p-9 text-center">
@@ -455,7 +450,7 @@
       </div>
 
       <h2 class="text-xl sm:text-2xl font-bold text-[#ffd6a5] mb-2 leading-relaxed">
-        اكتبي تاريخ ميلادك عشان الرسالة تفتح
+        اكتبي الكلمة السرية عشان الرسالة تفتح
       </h2>
       <p class="text-xs sm:text-sm text-[#e6cdd6]/75 mb-6">
         سِرّ بينا إحنا الاتنين 💕
@@ -463,21 +458,20 @@
 
       <form id="passwordForm" class="space-y-4">
         <div>
-          <!-- Visible birthday password input while typing -->
+          <!-- Visible secret word input while typing -->
           <input
             id="passwordInput"
             type="text"
-            dir="ltr"
+            dir="auto"
             autocomplete="off"
             spellcheck="false"
-            inputmode="numeric"
-            placeholder="11/2/2006"
-            class="w-full text-center text-xl tracking-[0.22em] rounded-2xl px-5 py-3.5 bg-[#070309]/88 border border-[#ffd6a5]/30 text-[#fff5f8] placeholder-[#e6cdd6]/35 focus:outline-none focus:border-[#ff4da6] focus:ring-2 focus:ring-[#ff4da6]/25 transition"
+            placeholder="مع بعض دايما أو forever"
+            class="w-full text-center text-lg sm:text-xl tracking-wide rounded-2xl px-5 py-3.5 bg-[#070309]/88 border border-[#ffd6a5]/30 text-[#fff5f8] placeholder-[#e6cdd6]/35 focus:outline-none focus:border-[#ff4da6] focus:ring-2 focus:ring-[#ff4da6]/25 transition"
           />
         </div>
 
         <p id="passwordError" class="text-sm font-medium text-[#ff9ab5] min-h-[24px] opacity-0 transition-opacity duration-300">
-          مش ده التاريخ.. ركزي وجربي تاني يا نون 😂💕
+          مش دي الكلمة.. ركزي وجربي تاني يا نون 😂💕
         </p>
 
         <button
@@ -491,7 +485,7 @@
   </section>
 
   <!-- =====================================================================
-       STAGE 3: MAIN EXPERIENCE (Header + Letter + Pure 3D Bouquet + Reply + Sunset)
+       STAGE 3: MAIN EXPERIENCE (Header + Letter + Pure 3D Bouquet + Sunset)
        ===================================================================== -->
   <main id="stage3" class="stage stage-hidden min-h-screen px-4 sm:px-6 lg:px-10 py-10 sm:py-14">
     <div class="max-w-6xl mx-auto space-y-10 sm:space-y-12">
@@ -527,24 +521,26 @@
           </div>
 
           <div class="text-right leading-relaxed">
-            <p class="letter-paragraph">انا يمكن اكتر شخص غريب دخل حياتك بيتعامل بعشوائيه كبيرة بس بياخد باله بالتفاصيل الصغيرة</p>
-            <p class="letter-paragraph">بس بجد انا بكل العيوب اللي فيا دي انا حبيتك وعارف انك زهقتي من دي كلمه 😂😂 بس انا مش بزهق الصراحه لما حد بيقولي بضحك وبفرح الصراحه ما علينا لان محدش هيقولهالي 😂😂المهم اني قولتهالك</p>
-            <p class="letter-paragraph">انا كيوسف عاوز اكون معاكي طول الوقت عادي مش بزهق ولا حتي بمل منك ليه؟! لان اللي يقعد معاكي ميتزهقش منك انتي</p>
-            <p class="letter-paragraph">انتي بجد حاجه تانيه الله واكبر عليكي يعني لوقولت انك مش بتوحشيني ابقي بكدب عليكي 😂❤️</p>
-            <p class="letter-paragraph">الحاجه التانيه بقي ينوران انا اه غبي وبعمل حاجات تشل اللي قدامي بس مشكلتي بتعامل علي قد نيتي والله ده بجد يمكن انتي شوفتي كده</p>
-            <p class="letter-paragraph">عارفه كلامنا قل بسبب المشاغل والمشاكل بس ده مينمنعش اننا نكون سوا جمب بعض</p>
-            <p class="letter-paragraph">وبتمني من ربنا اننا نكون دايما في حياة بعض ويكتبلنا الخير سوا</p>
-            <p class="letter-paragraph">واكتر حاجه مش بحبها هي زعلك عموما واخده بالك ازاي</p>
-            <p class="letter-paragraph">لو في حاجه تعالي احكيلي مش هتاخر عليكي وانتي عارفه كده واخده بالك ازاي 😉</p>
-            <p class="letter-paragraph">حاجه اخيرة بقي وهنا انتي اغلي حاجه عندي واكتر حد عزيز عليا مهما حصل بينا حتي في الخلافات بتبقي اكتر حد عزيز عليا 💕</p>
-            <p class="letter-paragraph">لو في حاجه زعلتك مني تعالي احكيلي وقوليلي انا زعلانه من في كذا وكذا فهماني ومش هقولك حاجه وهتلاقيني في صفك وفي ضهرك حتي لو غلطانه</p>
-            <p class="letter-paragraph font-bold text-[#ffd6a5] text-lg sm:text-xl pt-2">والمهم نكون سوا مع بعض</p>
-            <p class="letter-paragraph mt-5 pt-4 border-t border-[#ffd6a5]/20 font-amiri text-xl sm:text-2xl text-[#ffd6a5] leading-relaxed">
-              "مهما أقول مش هوفيكي حقك، بس بجد بحبك وبخاف عليكي من كل حاجة، وربنا يخليكي ليا يا حبيبتي ويديمك في حياتي."
-            </p>
-            <p class="letter-paragraph mt-3 font-amiri text-xl sm:text-2xl text-[#ffd6a5] leading-relaxed">
-              "وعيونك أحلى عيون بحبها، وأحلى حاجة بشوفها في حياتي 👁️👁️❤️"
-            </p>
+            <p class="letter-paragraph">بصي ينون احنا بقالنا مع بعض 4 سنين الاربع سنين كانا مع بعض فيها شوفنا زعل بعض وشوفنا ضحكنا وشوفنا حاجات كتير مع بعض خلال الاربع سنين</p>
+            <p class="letter-paragraph">مهما حصل بينا انتي هتفضلي اكتر واحدة انا حبيتها واكتر شخص بعتبره من عيلتي وجزء مني وانا مش ببالغ ❤️</p>
+            <p class="letter-paragraph">انا اه فاهمك وعارفك</p>
+            <p class="letter-paragraph">بس الصراحه انا بحبك بكل حاجه فيكي وعارف تعبيرات وشك</p>
+            <p class="letter-paragraph">يمكن الشعور يكون مش متبادل من ناحيتك ليا فا انا مش هجبرك علي حاجه الصراحه</p>
+            <p class="letter-paragraph">وانا فيا عيوب بردك ممكن تكون كرهتك فيا او زهقتك مني بمعني اصح</p>
+            <p class="letter-paragraph">انا بكتبلك الرساله من جوايا بجد حرفيا</p>
+            <p class="letter-paragraph">وعمري ما كنت متصنع بمشاعري قدامك</p>
+            <p class="letter-paragraph">يمكن انتي بس مش حابه اسلوبي ده معاكي او مش مريحك</p>
+            <p class="letter-paragraph">لو انتي مش مرتحالي او مش واثقه فيا قوليلي عادي</p>
+            <p class="letter-paragraph">وانا بعتبر ان انا وانتي واحد مهما حصل بينا 💕</p>
+            <p class="letter-paragraph">واانك عندي بالدنيا كلها</p>
+            <p class="letter-paragraph">حتي لو انتي مبتحبنيش او بتحبيني تعالي قوليلي</p>
+            <p class="letter-paragraph">مش حاجه غلط ولا حاجه عيب انتي بتقوليها😂😂❤️</p>
+            <p class="letter-paragraph">انا بس بكتبلك الرساله ودي بصارحك باللي جوايا</p>
+            <p class="letter-paragraph">ومهما حصل مش هزعل منك نهائي</p>
+            <p class="letter-paragraph">كل اللي طالبه منك تقرئي الرساله دي الصراحه ومتتريقيش عليها</p>
+            <p class="letter-paragraph">بس كده</p>
+            <p class="letter-paragraph">لو في حاجه نفسك تقوليها نا سامعك وجمبك مش هسيبك متقلقيش</p>
+            <p class="letter-paragraph font-bold text-[#ffd6a5] text-lg sm:text-xl pt-2">بحبك ينور عيني 😘💖</p>
           </div>
         </article>
 
@@ -555,53 +551,6 @@
           </div>
         </aside>
       </div>
-
-      <!-- Secret Reply Box Section (Email to myoussuf35@gmail.com) -->
-      <section class="glass-card rounded-3xl p-6 sm:p-9 max-w-3xl mx-auto">
-        <div class="text-center mb-6">
-          <div class="text-2xl mb-2">🤍</div>
-          <p class="text-base sm:text-lg leading-relaxed text-[#fdf3f6]">
-            لو نفسك تقوليلي حاجه اكتبي في البوكس ده وهيتبعتلي علطول.. قولي اللي نفسك فيه عادي هسمعك وحابب اعرف حابه تقولي اي، وكده كده مهما قولتي سرك مابينا احنا الاتنين
-          </p>
-        </div>
-
-        <form id="secretMessageForm" class="space-y-4">
-          <textarea
-            id="secretMessageInput"
-            rows="4"
-            required
-            placeholder="اكتبي كل اللي في قلبك هنا يا نون..."
-            class="w-full rounded-2xl p-4 bg-[#070309]/85 border border-[#ffd6a5]/28 text-[#fdf3f6] placeholder-[#e6cdd6]/45 text-base leading-relaxed focus:outline-none focus:border-[#ff4da6] focus:ring-2 focus:ring-[#ff4da6]/25 transition resize-y"
-          ></textarea>
-
-          <button
-            type="submit"
-            id="sendMessageBtn"
-            class="btn-sunset w-full sm:w-auto sm:px-10 mx-auto block rounded-2xl py-3.5 text-base cursor-pointer"
-          >
-            ابعتلي الرسالة 💌
-          </button>
-        </form>
-
-        <div
-          id="messageConfirmation"
-          class="hidden mt-5 p-4 rounded-2xl bg-[#ff4da6]/15 border border-[#ffd6a5]/35 text-center space-y-3"
-        >
-          <p class="text-[#ffd6a5] font-semibold leading-relaxed">
-            رسالتك جاهزة وتتبعت ليوسف على الإيميل
-            <span dir="ltr" class="inline-block font-mono text-[#fff5f8] mx-1">myoussuf35@gmail.com</span>
-            ❤️
-          </p>
-          <button
-            type="button"
-            id="copyMsgBtn"
-            class="px-5 py-2 rounded-xl bg-white/10 hover:bg-white/20 border border-[#ffd6a5]/35 text-[#fff5f8] text-sm font-medium transition cursor-pointer"
-          >
-            نسخ الرسالة احتياطيًا
-          </button>
-          <p id="copyFeedback" class="text-xs text-[#ffd6a5]/90 hidden">تم نسخ رسالتك بنجاح 💕</p>
-        </div>
-      </section>
 
       <!-- Wide Cinematic Animated Cartoon Sunset Scene (Angled Bench Facing the Sun) -->
       <section id="sunsetSection" class="glass-card rounded-3xl p-5 sm:p-7 max-w-4xl mx-auto">
@@ -632,65 +581,441 @@
 
   <script>
     /* =========================================================================
-       EMAIL CONFIGURATION
-       ========================================================================= */
-    const YOUSSEF_EMAIL = 'myoussuf35@gmail.com';
-
-    /* =========================================================================
-       1. Ambient Starry Bokeh, Floating Petals & Sparkle/Heart Burst Canvas
+       1. Ambient Background Canvas (Bokeh Dust, Floating Petals & Bursts)
        ========================================================================= */
     const bgCanvas = document.getElementById('bgCanvas');
     const bgCtx = bgCanvas.getContext('2d');
-    let bgW = 0, bgH = 0;
-
-    function resizeBg() {
-      bgW = bgCanvas.width = window.innerWidth;
-      bgH = bgCanvas.height = window.innerHeight;
-    }
-    window.addEventListener('resize', resizeBg);
-    resizeBg();
-
     const rand = (min, max) => min + Math.random() * (max - min);
 
-    const bokehDust = Array.from({ length: 70 }, () => ({
-      x: rand(0, window.innerWidth),
-      y: rand(0, window.innerHeight),
-      r: rand(1.0, 3.6),
-      vx: rand(-0.14, 0.14),
-      vy: rand(-0.22, -0.05),
+    let bgW = 0;
+    let bgH = 0;
+    function resizeBg() {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      bgW = window.innerWidth;
+      bgH = window.innerHeight;
+      bgCanvas.width = Math.floor(bgW * dpr);
+      bgCanvas.height = Math.floor(bgH * dpr);
+      bgCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+    resizeBg();
+    window.addEventListener('resize', resizeBg);
+
+    const bokehDust = Array.from({ length: 48 }, () => ({
+      x: rand(0, bgW),
+      y: rand(0, bgH),
+      r: rand(1.2, 3.4),
+      vx: rand(-0.18, 0.18),
+      vy: rand(-0.28, -0.06),
       phase: rand(0, Math.PI * 2),
-      speed: rand(0.015, 0.038),
+      speed: rand(0.015, 0.04),
       color: Math.random() > 0.45 ? '255, 214, 165' : '255, 130, 185'
     }));
 
+    const petalColors = ['#ff4da6', '#ff85b3', '#ffb3cc', '#e11d64'];
     const bgPetals = Array.from({ length: 24 }, () => ({
-      x: rand(0, window.innerWidth),
-      y: rand(-window.innerHeight, window.innerHeight),
-      size: rand(3.5, 8),
-      vx: rand(-0.3, 0.3),
-      vy: rand(0.45, 1.0),
+      x: rand(0, bgW),
+      y: rand(0, bgH),
+      size: rand(5, 10),
+      vx: rand(-0.35, 0.35),
+      vy: rand(0.45, 1.05),
       rot: rand(0, Math.PI * 2),
-      vRot: rand(-0.02, 0.02),
-      alpha: rand(0.14, 0.36),
-      color: Math.random() > 0.4 ? '#ff7ea8' : '#ffd6a5'
+      vRot: rand(-0.025, 0.025),
+      alpha: rand(0.22, 0.52),
+      color: petalColors[Math.floor(Math.random() * petalColors.length)]
     }));
 
     const burstParticles = [];
-    function spawnBurst(cx, cy, count, includeHearts = true) {
+    function spawnBurst(cx, cy, count = 60, withHearts = false) {
+      const colors = ['#ffd6a5', '#ff4da6', '#ff85b3', '#fff0f7', '#f5b48a'];
       for (let i = 0; i < count; i++) {
-        const ang = rand(0, Math.PI * 2);
-        const speed = rand(2.2, 11.5);
+        const angle = rand(0, Math.PI * 2);
+        const speed = rand(2.2, 7.8);
+        const r = Math.random();
+        const kind = withHearts && r < 0.32 ? 'heart' : r < 0.68 ? 'sparkle' : 'petal';
         burstParticles.push({
           x: cx,
           y: cy,
-          vx: Math.cos(ang) * speed,
-          vy: Math.sin(ang) * speed - rand(0.8, 3.2),
-          size: rand(4, 11),
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed - rand(1.2, 3.6),
+          size: kind === 'heart' ? rand(6, 11) : rand(4, 8.5),
+          color: colors[Math.floor(Math.random() * colors.length)],
           life: 1,
           decay: rand(0.012, 0.026),
-          kind: includeHearts && Math.random() > 0.5 ? 'heart' : (Math.random() > 0.45 ? 'sparkle' : 'petal'),
-          color: Math.random() > 0.5 ? '#ff4da6' : Math.random() > 0.45 ? '#ffd6a5' : '#ffb3d0'
+          kind
         });
+      }
+    }
+
+    /* =========================================================================
+       3. REALISTIC 3D ROSE BOUQUET (Three.js — volumetric sculpted roses,
+          curved leaves, pleated wrapping paper, satin ribbon bow & auto-rotate)
+       ========================================================================= */
+    let bouquetStarted = false;
+    function initBouquet3D() {
+      if (bouquetStarted) return;
+      bouquetStarted = true;
+
+      const box = document.getElementById('bouquetBox');
+      const canvas = document.getElementById('bouquetCanvas');
+
+      const loadThreeAndBuild = () => {
+        const THREE = window.THREE;
+        const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+        renderer.shadowMap.enabled = true;
+        renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+        renderer.toneMapping = THREE.ACESFilmicToneMapping;
+        renderer.toneMappingExposure = 1.15;
+
+        const scene = new THREE.Scene();
+        const camera = new THREE.PerspectiveCamera(36, 1, 0.1, 100);
+        camera.position.set(0, 1.35, 4.9);
+        camera.lookAt(0, 0.25, 0);
+
+        function resize() {
+          const rect = canvas.getBoundingClientRect();
+          const w = Math.max(1, rect.width);
+          const h = Math.max(1, rect.height);
+          renderer.setSize(w, h, false);
+          camera.aspect = w / h;
+          camera.updateProjectionMatrix();
+        }
+        resize();
+        window.addEventListener('resize', resize);
+
+        // Studio Lighting for realistic velvety petals & soft depth
+        scene.add(new THREE.AmbientLight(0xffd6e6, 0.65));
+
+        const keyLight = new THREE.DirectionalLight(0xfff0e4, 1.65);
+        keyLight.position.set(3.5, 5.5, 4.0);
+        keyLight.castShadow = true;
+        scene.add(keyLight);
+
+        const rimLight = new THREE.DirectionalLight(0xff66aa, 1.05);
+        rimLight.position.set(-4.0, 2.5, -3.5);
+        scene.add(rimLight);
+
+        const fillLight = new THREE.PointLight(0xffc0d9, 0.9, 12);
+        fillLight.position.set(0, -1.2, 3.2);
+        scene.add(fillLight);
+
+        const bouquet = new THREE.Group();
+        bouquet.position.y = -0.25;
+        scene.add(bouquet);
+
+        // Sculpted curved rose petal geometry
+        function createPetalGeometry(width, height, curl) {
+          const geo = new THREE.PlaneGeometry(width, height, 10, 10);
+          const pos = geo.attributes.position;
+          for (let i = 0; i < pos.count; i++) {
+            const x = pos.getX(i);
+            const y = pos.getY(i);
+            const u = x / (width / 2); // -1..1
+            const v = Math.max(0, Math.min(1, (y + height / 2) / height)); // 0..1 clamped
+            // Taper bottom into a realistic heart-like petal tip
+            const widthScale = Math.sin(v * Math.PI * 0.88) * (1 - 0.18 * v) + 0.15;
+            pos.setX(i, x * widthScale);
+            // Cup inward and gently curl the top edge outward
+            const cup = (u * u) * 0.16 * width;
+            const edgeCurl = Math.pow(v, 2.6) * curl;
+            pos.setZ(i, cup - edgeCurl);
+          }
+          geo.translate(0, height * 0.45, 0);
+          geo.computeVertexNormals();
+          return geo;
+        }
+
+        const innerPetalGeo = createPetalGeometry(0.24, 0.30, 0.06);
+        const midPetalGeo = createPetalGeometry(0.34, 0.38, 0.14);
+        const outerPetalGeo = createPetalGeometry(0.42, 0.42, 0.24);
+
+        const roseColors = [0xc1121f, 0x7b2cbf, 0xb565a7, 0x9b111e, 0x9d4edd, 0xc77dff];
+
+        function createRealisticRose(colorHex, scale = 1) {
+          const rose = new THREE.Group();
+          const baseColor = new THREE.Color(colorHex);
+          const coreColor = baseColor.clone().multiplyScalar(0.55);
+          const tipColor = baseColor.clone().lerp(new THREE.Color(0xe6c2d6), 0.32);
+
+          const makeMat = (c) => new THREE.MeshStandardMaterial({
+            color: c,
+            roughness: 0.58,
+            metalness: 0.04,
+            side: THREE.DoubleSide
+          });
+
+          // Tight spiral core (5 petals)
+          for (let i = 0; i < 5; i++) {
+            const p = new THREE.Mesh(innerPetalGeo, makeMat(coreColor));
+            const a = (i / 5) * Math.PI * 2;
+            p.rotation.order = 'YXZ';
+            p.rotation.y = a;
+            p.rotation.x = 0.28 + (i % 2) * 0.06;
+            p.position.set(Math.sin(a) * 0.03, 0.01, Math.cos(a) * 0.03);
+            rose.add(p);
+          }
+
+          // Middle ring (7 petals)
+          for (let i = 0; i < 7; i++) {
+            const p = new THREE.Mesh(midPetalGeo, makeMat(baseColor));
+            const a = (i / 7) * Math.PI * 2 + 0.4;
+            p.rotation.order = 'YXZ';
+            p.rotation.y = a;
+            p.rotation.x = 0.58 + Math.random() * 0.08;
+            p.position.set(Math.sin(a) * 0.06, 0, Math.cos(a) * 0.06);
+            rose.add(p);
+          }
+
+          // Outer blooming ring (9 petals)
+          for (let i = 0; i < 9; i++) {
+            const p = new THREE.Mesh(outerPetalGeo, makeMat(tipColor));
+            const a = (i / 9) * Math.PI * 2 + 0.2;
+            p.rotation.order = 'YXZ';
+            p.rotation.y = a;
+            p.rotation.x = 0.92 + Math.random() * 0.1;
+            p.position.set(Math.sin(a) * 0.09, -0.02, Math.cos(a) * 0.09);
+            rose.add(p);
+          }
+
+          // Green calyx base under the rose
+          const calyx = new THREE.Mesh(
+            new THREE.ConeGeometry(0.11, 0.16, 7),
+            new THREE.MeshStandardMaterial({ color: 0x1e5c31, roughness: 0.7 })
+          );
+          calyx.rotation.x = Math.PI;
+          calyx.position.y = -0.07;
+          rose.add(calyx);
+
+          rose.scale.setScalar(scale);
+          return rose;
+        }
+
+        // Arrange 19 lush realistic roses into a full dome bouquet
+        const rosePositions = [
+          // Crown center
+          { x: 0, y: 1.25, z: 0, s: 1.15 },
+          // Inner ring (6)
+          ...Array.from({ length: 6 }, (_, i) => {
+            const a = (i / 6) * Math.PI * 2;
+            return { x: Math.cos(a) * 0.46, y: 1.12, z: Math.sin(a) * 0.46, s: 1.0 };
+          }),
+          // Outer ring (12)
+          ...Array.from({ length: 12 }, (_, i) => {
+            const a = (i / 12) * Math.PI * 2 + 0.26;
+            return { x: Math.cos(a) * 0.86, y: 0.82, z: Math.sin(a) * 0.86, s: 0.92 };
+          })
+        ];
+
+        const stemMat = new THREE.MeshStandardMaterial({ color: 0x1d522d, roughness: 0.75 });
+        rosePositions.forEach((rp, idx) => {
+          const rose = createRealisticRose(roseColors[idx % roseColors.length], rp.s);
+          rose.position.set(rp.x, rp.y, rp.z);
+          // Orient outward naturally away from center base
+          const dir = new THREE.Vector3(rp.x * 0.95, 1.05, rp.z * 0.95).normalize();
+          rose.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), dir);
+          bouquet.add(rose);
+
+          // Stem running cleanly down into the wrap
+          const start = new THREE.Vector3(rp.x, rp.y - 0.05, rp.z);
+          const end = new THREE.Vector3(rp.x * 0.12, -0.7, rp.z * 0.12);
+          const stemLen = start.distanceTo(end);
+          const stem = new THREE.Mesh(new THREE.CylinderGeometry(0.025, 0.02, stemLen, 6), stemMat);
+          stem.position.copy(start).add(end).multiplyScalar(0.5);
+          stem.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), start.clone().sub(end).normalize());
+          bouquet.add(stem);
+        });
+
+        // Curved realistic emerald leaves ringing the outer bouquet
+        const leafGeo = createPetalGeometry(0.32, 0.62, 0.18);
+        const leafMat = new THREE.MeshStandardMaterial({
+          color: 0x1e6b3a,
+          roughness: 0.48,
+          metalness: 0.08,
+          side: THREE.DoubleSide
+        });
+        for (let i = 0; i < 18; i++) {
+          const a = (i / 18) * Math.PI * 2;
+          const leaf = new THREE.Mesh(leafGeo, leafMat);
+          leaf.position.set(Math.cos(a) * 0.92, 0.56, Math.sin(a) * 0.92);
+          leaf.rotation.order = 'YXZ';
+          leaf.rotation.y = Math.atan2(Math.cos(a), Math.sin(a));
+          leaf.rotation.x = 1.12 + (i % 2) * 0.14;
+          bouquet.add(leaf);
+        }
+
+        // Luxury Pleated Wrapping Paper (translucent pearl/blush paper layers)
+        const wrapMatOuter = new THREE.MeshStandardMaterial({
+          color: 0xf6e6ec,
+          roughness: 0.42,
+          metalness: 0.08,
+          side: THREE.DoubleSide
+        });
+        const wrapMatInner = new THREE.MeshStandardMaterial({
+          color: 0xebd1dc,
+          roughness: 0.5,
+          side: THREE.DoubleSide
+        });
+
+        const upperWrapGeo = new THREE.CylinderGeometry(1.18, 0.24, 1.85, 36, 1, true);
+        const uwPos = upperWrapGeo.attributes.position;
+        for (let i = 0; i < uwPos.count; i++) {
+          const x = uwPos.getX(i);
+          const y = uwPos.getY(i);
+          const z = uwPos.getZ(i);
+          const ang = Math.atan2(z, x);
+          const t = (y + 0.925) / 1.85; // 0 bottom, 1 top
+          const pleat = 1 + Math.sin(ang * 12) * 0.06 * t;
+          uwPos.setX(i, x * pleat);
+          uwPos.setZ(i, z * pleat);
+        }
+        upperWrapGeo.computeVertexNormals();
+        const upperWrap = new THREE.Mesh(upperWrapGeo, wrapMatOuter);
+        upperWrap.position.y = -0.12;
+        bouquet.add(upperWrap);
+
+        const lowerWrap = new THREE.Mesh(
+          new THREE.CylinderGeometry(0.24, 0.38, 0.72, 24, 1, true),
+          wrapMatInner
+        );
+        lowerWrap.position.y = -1.32;
+        bouquet.add(lowerWrap);
+
+        // Satin Ribbon Band & 3D Bow at the waist
+        const ribbonMat = new THREE.MeshStandardMaterial({
+          color: 0x7b1e48,
+          roughness: 0.28,
+          metalness: 0.35
+        });
+        const band = new THREE.Mesh(new THREE.TorusGeometry(0.255, 0.052, 16, 40), ribbonMat);
+        band.rotation.x = Math.PI / 2;
+        band.position.y = -0.98;
+        bouquet.add(band);
+
+        const knot = new THREE.Mesh(new THREE.SphereGeometry(0.085, 16, 16), ribbonMat);
+        knot.scale.set(1.1, 0.9, 0.85);
+        knot.position.set(0, -0.98, 0.28);
+        bouquet.add(knot);
+
+        for (const side of [-1, 1]) {
+          const loop = new THREE.Mesh(new THREE.TorusGeometry(0.17, 0.042, 12, 28), ribbonMat);
+          loop.scale.set(1.25, 0.78, 0.6);
+          loop.position.set(side * 0.2, -0.97, 0.28);
+          loop.rotation.z = side * 0.22;
+          bouquet.add(loop);
+
+          const tail = new THREE.Mesh(new THREE.BoxGeometry(0.09, 0.56, 0.018), ribbonMat);
+          tail.position.set(side * 0.14, -1.26, 0.28);
+          tail.rotation.z = -side * 0.28;
+          tail.rotation.x = -0.15;
+          bouquet.add(tail);
+        }
+
+        // Orbiting realistic roses & floating petals all around the bouquet
+        const surroundGroup = new THREE.Group();
+        scene.add(surroundGroup);
+
+        const floatingPetals = [];
+        const petalMatPalette = [0xc1121f, 0xe63946, 0x9d4edd, 0xb565a7, 0x7b2cbf].map(
+          (c) => new THREE.MeshStandardMaterial({ color: c, roughness: 0.5, side: THREE.DoubleSide })
+        );
+
+        // 10 mini realistic roses floating in a 3D halo around the bouquet
+        for (let i = 0; i < 10; i++) {
+          const a = (i / 10) * Math.PI * 2;
+          const dist = 1.68 + (i % 2) * 0.28;
+          const miniRose = createRealisticRose(roseColors[i % roseColors.length], 0.42 + (i % 3) * 0.06);
+          const baseY = -0.75 + (i % 4) * 0.62;
+          miniRose.position.set(Math.cos(a) * dist, baseY, Math.sin(a) * dist);
+          miniRose.rotation.set(Math.random() * 0.6, a, Math.random() * 0.6);
+          surroundGroup.add(miniRose);
+          floatingPetals.push({
+            mesh: miniRose,
+            baseY,
+            speed: 0.0012 + (i % 3) * 0.0004,
+            amp: 0.14,
+            phase: i * 0.9,
+            rotSpeed: 0.008
+          });
+        }
+
+        // 36 floating rose petals drifting softly from every direction
+        for (let i = 0; i < 36; i++) {
+          const a = Math.random() * Math.PI * 2;
+          const dist = 1.25 + Math.random() * 1.15;
+          const baseY = -1.35 + Math.random() * 2.9;
+          const pMesh = new THREE.Mesh(innerPetalGeo, petalMatPalette[i % petalMatPalette.length]);
+          const sc = 0.75 + Math.random() * 0.65;
+          pMesh.scale.setScalar(sc);
+          pMesh.position.set(Math.cos(a) * dist, baseY, Math.sin(a) * dist);
+          pMesh.rotation.set(Math.random() * Math.PI, Math.random() * Math.PI, Math.random() * Math.PI);
+          surroundGroup.add(pMesh);
+          floatingPetals.push({
+            mesh: pMesh,
+            baseY,
+            speed: 0.0009 + Math.random() * 0.0012,
+            amp: 0.18 + Math.random() * 0.12,
+            phase: Math.random() * Math.PI * 2,
+            rotSpeed: 0.012 + Math.random() * 0.015
+          });
+        }
+
+        // Smooth Drag/Touch Orbit + Seamless Auto-Rotation
+        let yaw = 0, pitch = 0.08;
+        let targetYaw = 0, targetPitch = 0.08;
+        let dragging = false, lastX = 0, lastY = 0;
+        let resumeAutoAt = 0;
+
+        box.addEventListener('pointerdown', (e) => {
+          dragging = true;
+          lastX = e.clientX;
+          lastY = e.clientY;
+          box.setPointerCapture(e.pointerId);
+        });
+        box.addEventListener('pointermove', (e) => {
+          if (!dragging) return;
+          targetYaw += (e.clientX - lastX) * 0.01;
+          targetPitch = Math.max(-0.45, Math.min(0.65, targetPitch + (e.clientY - lastY) * 0.008));
+          lastX = e.clientX;
+          lastY = e.clientY;
+        });
+        const endDrag = () => {
+          if (!dragging) return;
+          dragging = false;
+          resumeAutoAt = performance.now() + 900;
+        };
+        box.addEventListener('pointerup', endDrag);
+        box.addEventListener('pointercancel', endDrag);
+
+        function animate(time) {
+          requestAnimationFrame(animate);
+          if (!dragging && time >= resumeAutoAt) {
+            targetYaw += 0.0022;
+          }
+          yaw += (targetYaw - yaw) * 0.06;
+          pitch += (targetPitch - pitch) * 0.06;
+          bouquet.rotation.y = yaw;
+          bouquet.rotation.x = pitch;
+          bouquet.position.y = -0.25 + Math.sin(time * 0.0009) * 0.04;
+
+          surroundGroup.rotation.y = yaw * 0.45 - time * 0.00007;
+          for (const item of floatingPetals) {
+            item.mesh.position.y = item.baseY + Math.sin(time * (item.speed * 0.55) + item.phase) * item.amp;
+            item.mesh.rotation.y += item.rotSpeed * 0.45;
+            item.mesh.rotation.x += item.rotSpeed * 0.2;
+          }
+
+          renderer.render(scene, camera);
+        }
+        requestAnimationFrame(animate);
+      };
+
+      if (window.THREE) {
+        loadThreeAndBuild();
+      } else {
+        const s = document.createElement('script');
+        s.src = 'https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js';
+        s.onload = loadThreeAndBuild;
+        document.head.appendChild(s);
       }
     }
 
@@ -810,23 +1135,25 @@
     });
 
     const VALID_PASSWORDS = new Set([
-      '11/2/2006', '11/02/2006', '2/11/2006', '02/11/2006',
-      '11-2-2006', '11-02-2006', '2-11-2006', '02-11-2006',
-      '11.2.2006', '11.02.2006', '2.11.2006', '02.11.2006',
-      '11022006', '1122006', '02112006'
+      'forever',
+      'مع بعض دايما',
+      'مع بعض دائما'
     ]);
+
+    function normalizeSecret(raw) {
+      return raw
+        .trim()
+        .toLowerCase()
+        .replace(/[\u064B-\u0652]/g, '') // remove Arabic diacritics / tanween
+        .replace(/[أإآئؤ]/g, (ch) => (ch === 'ئ' || ch === 'ؤ' ? 'ي' : 'ا'))
+        .replace(/\s+/g, ' ');
+    }
 
     passwordForm.addEventListener('submit', (e) => {
       e.preventDefault();
-      const normalized = passwordInput.value.trim()
-        .replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d))
-        .replace(/\s+/g, '');
+      const normalized = normalizeSecret(passwordInput.value);
 
-      const spaceVariant = passwordInput.value.trim()
-        .replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d))
-        .replace(/\s+/g, '/');
-
-      if (VALID_PASSWORDS.has(normalized) || VALID_PASSWORDS.has(spaceVariant)) {
+      if (VALID_PASSWORDS.has(normalized)) {
         passwordError.style.opacity = '0';
         spawnBurst(bgW * 0.5, bgH * 0.5, 110, true);
         setTimeout(() => {
@@ -845,367 +1172,7 @@
     });
 
     /* =========================================================================
-       3. PURE, ULTRA-FULL, TRUE 3D INTERACTIVE PARTICLE ROSE BOUQUET
-          (26 layered spiral roses, baby's-breath accents, foliage, silver wrap,
-           full 3D bow, smooth continuous auto-rotation — NO text/buttons)
-       ========================================================================= */
-    let bouquetStarted = false;
-    function initBouquet3D() {
-      if (bouquetStarted) return;
-      bouquetStarted = true;
-
-      const box = document.getElementById('bouquetBox');
-      const canvas = document.getElementById('bouquetCanvas');
-      const ctx = canvas.getContext('2d');
-
-      let w = 0, h = 0, dpr = 1;
-      function resize() {
-        const rect = canvas.getBoundingClientRect();
-        dpr = Math.min(window.devicePixelRatio || 1, 2);
-        w = canvas.width = Math.max(1, Math.floor(rect.width * dpr));
-        h = canvas.height = Math.max(1, Math.floor(rect.height * dpr));
-      }
-      resize();
-      window.addEventListener('resize', resize);
-
-      const particles = [];
-
-      function orient(x, y, z, tiltX, tiltZ) {
-        const y1 = y * Math.cos(tiltX) - z * Math.sin(tiltX);
-        const z1 = y * Math.sin(tiltX) + z * Math.cos(tiltX);
-        const x2 = x * Math.cos(tiltZ) - y1 * Math.sin(tiltZ);
-        const y2 = x * Math.sin(tiltZ) + y1 * Math.cos(tiltZ);
-        return [x2, y2, z1];
-      }
-
-      // 1) Ultra-Lush Dome of 26 Layered Parametric Spiral Roses
-      const roseSpecs = [
-        // Top crown center rose (largest & richest)
-        { cx: 0, cy: -0.58, cz: 0, r: 0.225, tx: -0.06, tz: 0, count: 640 }
-      ];
-
-      // Inner ring: 5 large roses tightly encircling the crown
-      for (let i = 0; i < 5; i++) {
-        const a = (i / 5) * Math.PI * 2;
-        roseSpecs.push({
-          cx: Math.cos(a) * 0.24,
-          cy: -0.51,
-          cz: Math.sin(a) * 0.24,
-          r: 0.19,
-          tx: Math.sin(a) * 0.38,
-          tz: -Math.cos(a) * 0.38,
-          count: 480
-        });
-      }
-
-      // Mid ring: 9 medium-large roses filling out the rounded dome
-      for (let i = 0; i < 9; i++) {
-        const a = (i / 9) * Math.PI * 2 + 0.34;
-        roseSpecs.push({
-          cx: Math.cos(a) * 0.43,
-          cy: -0.37,
-          cz: Math.sin(a) * 0.43,
-          r: 0.175,
-          tx: Math.sin(a) * 0.68,
-          tz: -Math.cos(a) * 0.68,
-          count: 390
-        });
-      }
-
-      // Outer ring: 11 lush perimeter roses sloping gracefully down into the wrap
-      for (let i = 0; i < 11; i++) {
-        const a = (i / 11) * Math.PI * 2 + 0.18;
-        roseSpecs.push({
-          cx: Math.cos(a) * 0.56,
-          cy: -0.18,
-          cz: Math.sin(a) * 0.56,
-          r: 0.16,
-          tx: Math.sin(a) * 1.02,
-          tz: -Math.cos(a) * 1.02,
-          count: 330
-        });
-      }
-
-      for (const rs of roseSpecs) {
-        for (let i = 0; i < rs.count; i++) {
-          const u = Math.random();
-          const rad = Math.pow(u, 0.7) * rs.r;
-          const theta = u * Math.PI * 14 + (i % 5) * 1.256 + rand(-0.24, 0.24);
-          const cup = -Math.pow(1 - u, 1.45) * rs.r * 0.6;
-          const ripple = Math.sin(theta * 3.0) * 0.024 * u + Math.cos(u * 18.0) * 0.016;
-
-          const [ox, oy, oz] = orient(Math.cos(theta) * rad, cup + ripple, Math.sin(theta) * rad, rs.tx, rs.tz);
-
-          let color, glow = false;
-          if (u < 0.20) color = '#6e042e';      // deep velvety crimson core
-          else if (u < 0.40) color = '#b80f52'; // rich magenta-crimson
-          else if (u < 0.65) color = '#ff1e70'; // vibrant rose pink
-          else if (u < 0.85) color = '#ff7eb3'; // soft glowing blush
-          else {
-            color = Math.random() > 0.35 ? '#ffd1e3' : '#fff0f6';
-            if (Math.random() > 0.76) glow = true;
-          }
-
-          particles.push({
-            x: rs.cx + ox,
-            y: rs.cy + oy,
-            z: rs.cz + oz,
-            color,
-            size: rand(1.15, 2.35),
-            glow
-          });
-        }
-      }
-
-      // 2) Dense Emerald Foliage, Deep Green Filler Leaves & Baby's-Breath Sparkles
-      for (let i = 0; i < 2350; i++) {
-        const ang = rand(0, Math.PI * 2);
-        const layer = Math.random();
-        const rad = (layer > 0.4 ? rand(0.42, 0.72) : rand(0.12, 0.50)) + Math.sin(ang * 11) * 0.06;
-        const y = layer > 0.4 ? rand(-0.34, 0.11) : rand(-0.46, -0.04);
-        const s = Math.random();
-        particles.push({
-          x: Math.cos(ang) * rad,
-          y,
-          z: Math.sin(ang) * rad,
-          color: s < 0.32 ? '#053b2c' : s < 0.68 ? '#0b6640' : '#1eb854',
-          size: rand(1.15, 2.25),
-          glow: s > 0.94
-        });
-      }
-
-      // Tiny baby's-breath sparkle accents tucked tightly between the 26 roses
-      for (let i = 0; i < 520; i++) {
-        const ang = rand(0, Math.PI * 2);
-        const phi = rand(0.12, 1.18);
-        const rShell = rand(0.50, 0.63);
-        particles.push({
-          x: Math.sin(phi) * Math.cos(ang) * rShell * 1.06,
-          y: -0.06 - Math.cos(phi) * rShell * 0.88 + rand(-0.04, 0.04),
-          z: Math.sin(phi) * Math.sin(ang) * rShell * 1.06,
-          color: Math.random() > 0.3 ? '#ffffff' : '#ffe4f2',
-          size: rand(1.1, 2.0),
-          glow: Math.random() > 0.42
-        });
-      }
-
-      // 3) Pleated Sparkling Silver Paper Wrap
-      for (let i = 0; i < 2450; i++) {
-        const v = Math.random();
-        const ang = rand(0, Math.PI * 2);
-        const pleat = Math.sin(ang * 10) * 0.028 * v;
-        const rad = (v < 0.35 ? (0.09 + v * 0.14) : (0.14 + (v - 0.35) * 0.74)) + pleat;
-        const y = 0.68 - v * 0.78;
-        const sparkle = Math.random() > 0.72;
-        particles.push({
-          x: Math.cos(ang) * rad,
-          y,
-          z: Math.sin(ang) * rad,
-          color: sparkle ? '#ffffff' : (Math.random() > 0.45 ? '#cbd5e1' : '#94a3b8'),
-          size: sparkle ? rand(1.4, 2.5) : rand(0.9, 1.75),
-          glow: sparkle && Math.random() > 0.65
-        });
-      }
-
-      // 4) Full 3D Silver Ribbon Bow
-      for (let i = 0; i < 160; i++) {
-        particles.push({
-          x: rand(-0.055, 0.055),
-          y: 0.33 + rand(-0.04, 0.04),
-          z: 0.17 + rand(-0.03, 0.04),
-          color: Math.random() > 0.4 ? '#ffffff' : '#e2e8f0',
-          size: rand(1.3, 2.3),
-          glow: Math.random() > 0.8
-        });
-      }
-      for (const side of [-1, 1]) {
-        for (let i = 0; i < 290; i++) {
-          const t = (i / 290) * Math.PI * 2;
-          particles.push({
-            x: side * (0.05 + Math.abs(Math.sin(t * 0.5)) * 0.25) + rand(-0.01, 0.01),
-            y: 0.33 + Math.sin(t) * 0.085 + rand(-0.01, 0.01),
-            z: 0.18 + Math.cos(t) * 0.055 + rand(-0.01, 0.01),
-            color: Math.random() > 0.4 ? '#f8fafc' : '#cbd5e1',
-            size: rand(1.2, 2.2),
-            glow: Math.random() > 0.82
-          });
-        }
-        for (let i = 0; i < 140; i++) {
-          const v = Math.random();
-          particles.push({
-            x: side * (0.045 + v * 0.14 + Math.sin(v * 6) * 0.02) + rand(-0.012, 0.012),
-            y: 0.33 + v * 0.34,
-            z: 0.19 + v * 0.06 + rand(-0.01, 0.01),
-            color: Math.random() > 0.45 ? '#f8fafc' : '#94a3b8',
-            size: rand(1.1, 2.0),
-            glow: Math.random() > 0.88
-          });
-        }
-      }
-
-      // 5) Drifting Rose Petals in 3D Space
-      const petals3D = Array.from({ length: 38 }, () => ({
-        x: rand(-0.92, 0.92),
-        y: rand(-0.85, 0.85),
-        z: rand(-0.65, 0.65),
-        vy: rand(0.0022, 0.0055),
-        vx: rand(-0.0018, 0.0018),
-        phase: rand(0, Math.PI * 2),
-        size: rand(2.5, 4.8)
-      }));
-
-      let yaw = 0, pitch = -0.24;
-      let targetYaw = 0, targetPitch = -0.24;
-      let dragging = false, lastX = 0, lastY = 0;
-      let resumeAutoAt = 0;
-
-      box.addEventListener('pointerdown', (e) => {
-        dragging = true;
-        lastX = e.clientX;
-        lastY = e.clientY;
-        box.setPointerCapture(e.pointerId);
-      });
-      box.addEventListener('pointermove', (e) => {
-        if (!dragging) return;
-        const dx = e.clientX - lastX;
-        const dy = e.clientY - lastY;
-        lastX = e.clientX;
-        lastY = e.clientY;
-        targetYaw += dx * 0.01;
-        targetPitch = Math.max(-0.95, Math.min(0.75, targetPitch + dy * 0.008));
-      });
-      const endDrag = () => {
-        if (!dragging) return;
-        dragging = false;
-        resumeAutoAt = performance.now() + 900; // seamlessly resume auto-rotation after release
-      };
-      box.addEventListener('pointerup', endDrag);
-      box.addEventListener('pointercancel', endDrag);
-
-      function render(time) {
-        ctx.clearRect(0, 0, w, h);
-
-        // Smooth continuous auto-rotation whenever user is not dragging
-        if (!dragging && time >= resumeAutoAt) {
-          targetYaw += 0.0052;
-        }
-        yaw += (targetYaw - yaw) * 0.08;
-        pitch += (targetPitch - pitch) * 0.08;
-
-        const cosY = Math.cos(yaw), sinY = Math.sin(yaw);
-        const cosX = Math.cos(pitch), sinX = Math.sin(pitch);
-        const baseScale = Math.min(w, h) * 0.64;
-        const cx = w * 0.5;
-        const cy = h * 0.52;
-        const camDist = 2.1;
-
-        function project(x, y, z) {
-          const x1 = x * cosY - z * sinY;
-          const z1 = x * sinY + z * cosY;
-          const y2 = y * cosX - z1 * sinX;
-          const z2 = y * sinX + z1 * cosX;
-          const fov = camDist / (camDist + z2);
-          return { sx: cx + x1 * baseScale * fov, sy: cy + y2 * baseScale * fov, z: z2, fov };
-        }
-
-        for (const p of petals3D) {
-          p.y += p.vy;
-          p.x += p.vx + Math.sin(time * 0.0018 + p.phase) * 0.0016;
-          if (p.y > 0.92) { p.y = -0.92; p.x = rand(-0.92, 0.92); }
-          const pr = project(p.x, p.y, p.z);
-          ctx.fillStyle = 'rgba(255, 110, 170, 0.5)';
-          ctx.beginPath();
-          ctx.ellipse(pr.sx, pr.sy, p.size * pr.fov * dpr, p.size * 0.55 * pr.fov * dpr, p.y * 3 + p.phase, 0, Math.PI * 2);
-          ctx.fill();
-        }
-
-        const projected = new Array(particles.length);
-        for (let i = 0; i < particles.length; i++) {
-          const pt = particles[i];
-          const pr = project(pt.x, pt.y, pt.z);
-          projected[i] = {
-            sx: pr.sx,
-            sy: pr.sy,
-            z: pr.z,
-            r: Math.max(0.65, pt.size * pr.fov * dpr * 0.56),
-            color: pt.color,
-            glow: pt.glow
-          };
-        }
-        projected.sort((a, b) => b.z - a.z);
-
-        for (let i = 0; i < projected.length; i++) {
-          const p = projected[i];
-          if (p.glow) {
-            ctx.fillStyle = p.color;
-            ctx.globalAlpha = 0.22;
-            ctx.beginPath();
-            ctx.arc(p.sx, p.sy, p.r * 2.8, 0, Math.PI * 2);
-            ctx.fill();
-            ctx.globalAlpha = 1;
-          }
-          ctx.fillStyle = p.color;
-          ctx.beginPath();
-          ctx.arc(p.sx, p.sy, p.r, 0, Math.PI * 2);
-          ctx.fill();
-        }
-
-        requestAnimationFrame(render);
-      }
-
-      requestAnimationFrame(render);
-    }
-
-    /* =========================================================================
-       4. Secret Reply Box — Direct mailto: to myoussuf35@gmail.com + Copy Fallback
-       ========================================================================= */
-    const secretForm = document.getElementById('secretMessageForm');
-    const secretInput = document.getElementById('secretMessageInput');
-    const confirmBox = document.getElementById('messageConfirmation');
-    const copyMsgBtn = document.getElementById('copyMsgBtn');
-    const copyFeedback = document.getElementById('copyFeedback');
-    let lastSentMessage = '';
-
-    secretForm.addEventListener('submit', (e) => {
-      e.preventDefault();
-      const message = secretInput.value.trim();
-      if (!message) return;
-
-      lastSentMessage = message;
-      const subject = encodeURIComponent('رسالة من نون ❤️');
-      const body = encodeURIComponent(message);
-      const link = document.createElement('a');
-      link.href = `mailto:${YOUSSEF_EMAIL}?subject=${subject}&body=${body}`;
-      link.style.display = 'none';
-      document.body.appendChild(link);
-      link.click();
-      document.body.removeChild(link);
-
-      confirmBox.classList.remove('hidden');
-      copyFeedback.classList.add('hidden');
-    });
-
-    copyMsgBtn.addEventListener('click', () => {
-      const textToCopy = lastSentMessage || secretInput.value.trim();
-      if (!textToCopy) return;
-      const tempArea = document.createElement('textarea');
-      tempArea.value = textToCopy;
-      tempArea.style.position = 'fixed';
-      tempArea.style.opacity = '0';
-      document.body.appendChild(tempArea);
-      tempArea.select();
-      try {
-        document.execCommand('copy');
-        copyFeedback.classList.remove('hidden');
-      } catch (err) {
-        copyFeedback.textContent = 'حددي الرسالة وانسخيها يدويًا 💕';
-        copyFeedback.classList.remove('hidden');
-      }
-      document.body.removeChild(tempArea);
-    });
-
-    /* =========================================================================
-       5. Wide Cinematic Cartoon Sunset Scene (Angled Bench Facing the Sun)
+       4. Wide Cinematic Cartoon Sunset Scene (Angled Bench Facing the Sun)
        ========================================================================= */
     const sunsetCanvas = document.getElementById('sunsetCanvas');
     const sCtx = sunsetCanvas.getContext('2d');
@@ -1622,28 +1589,28 @@
       const benchY = groundY + 16;
       drawAngledBench(sCtx, benchX, benchY);
 
-      // 5) Character Animation Sequence
+      // 5) Character Animation Sequence (slower & calmer pacing)
       const t = sceneTime;
-      const walkPhase = t * 6.5;
+      const walkPhase = t * 4.0;
       let boyX, girlX, boyY = groundY + 24, girlY = groundY + 24;
       let boySit = false, girlSit = false;
       let boyBouquet = false, girlBouquet = false, benchBouquet = false;
 
-      if (t < 3.5) {
+      if (t < 6.0) {
         // Boy walks in from the right holding bouquet; girl walks in from the left
-        const p = t / 3.5;
+        const p = t / 6.0;
         boyX = SW + 30 - p * (SW + 30 - 385);
         girlX = -30 + p * (235 - (-30));
         boyBouquet = true;
-      } else if (t < 5.0) {
+      } else if (t < 8.4) {
         // Meet near the angled bench; she takes the bouquet happily
         boyX = 385;
         girlX = 235;
-        if (t < 4.25) boyBouquet = true;
+        if (t < 7.2) boyBouquet = true;
         else girlBouquet = true;
-      } else if (t < 6.4) {
+      } else if (t < 11.0) {
         // Walk together onto the angled bench
-        const p = (t - 5.0) / 1.4;
+        const p = (t - 8.4) / 2.6;
         boyX = 385 - p * (385 - (benchX + 26));
         girlX = 235 + p * ((benchX - 24) - 235);
         girlBouquet = true;
@@ -1673,11 +1640,11 @@
           h.x = rand(180, 440);
         }
         const hx = h.x + Math.sin(t * 1.4 + h.phase) * 14;
-        const alpha = t >= 4.25 ? 0.72 : 0.25;
+        const alpha = t >= 7.2 ? 0.72 : 0.25;
         drawMiniHeart(sCtx, hx, h.y, h.size, h.color, alpha);
       }
 
-      if (t >= 6.4) {
+      if (t >= 11.0) {
         sCtx.save();
         sCtx.font = 'bold 21px "Cairo", sans-serif';
         sCtx.fillStyle = 'rgba(255, 241, 207, 0.92)';
@@ -1687,7 +1654,7 @@
       }
 
       if (sceneRunning) {
-        sceneTime += 1 / 60;
+        sceneTime += 1 / 110;
         sceneRaf = requestAnimationFrame(renderSunsetScene);
       }
     }
@@ -1718,49 +1685,5 @@
       observer.observe(section);
     }
   </script>
-  <script>
-  const sendBtn = document.getElementById("sendBtn");
-  const replyInput = document.getElementById("replyInput");
-  const replyStatus = document.getElementById("replyStatus");
-
-  sendBtn.addEventListener("click", async () => {
-    const message = replyInput.value.trim();
-    if (!message) {
-      replyStatus.textContent = "اكتبي أي حاجة في البوكس الأول يا نون 🤍";
-      return;
-    }
-
-    sendBtn.disabled = true;
-    sendBtn.textContent = "جاري الإرسال...";
-    replyStatus.textContent = "";
-
-    try {
-      const res = await fetch("https://formsubmit.co/ajax/myoussuf35@gmail.com", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          "Accept": "application/json"
-        },
-        body: JSON.stringify({
-          _subject: "رسالة جديدة من نون 💕",
-          _template: "box",
-          "الرسالة": message
-        })
-      });
-
-      if (res.ok) {
-        replyStatus.textContent = "رسالتك وصلتلي خلاص يا حبيبتي 🤍";
-        replyInput.value = "";
-      } else {
-        replyStatus.textContent = "حصلت مشكلة بسيطة في الإرسال، جربي تاني أو انسخي الرسالة.";
-      }
-    } catch (err) {
-      replyStatus.textContent = "مفيش اتصال دلوقتي، جربي تاني أو استخدمي زرار النسخ.";
-    } finally {
-      sendBtn.disabled = false;
-      sendBtn.textContent = "ابعتي الرسالة";
-    }
-  });
-</script>
 </body>
 </html>

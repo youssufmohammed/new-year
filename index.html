@@ -294,6 +294,74 @@
       z-index: 7;
     }
 
+    /* New Year greeting banner revealed smoothly when the envelope opens */
+    .new-year-banner {
+      position: absolute;
+      left: 50%;
+      top: -18px;
+      transform: translate(-50%, -45%) scale(0.9);
+      opacity: 0;
+      z-index: 9;
+      pointer-events: none;
+      white-space: nowrap;
+      padding: 8px 20px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, rgba(66, 16, 42, 0.94), rgba(36, 7, 23, 0.96));
+      border: 1px solid rgba(255, 214, 165, 0.65);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55), 0 0 28px rgba(255, 133, 179, 0.35);
+      font-family: 'Amiri', serif;
+      font-size: clamp(1.05rem, 4.2vw, 1.45rem);
+      font-weight: 700;
+      color: #ffd6a5;
+      transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.35s,
+                  transform 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.35s;
+    }
+
+    .envelope-wrapper.opening .new-year-banner {
+      opacity: 1;
+      transform: translate(-50%, -115%) scale(1);
+    }
+
+    /* Intro New Year 2027 overlay with fireworks */
+    .intro-ny-title {
+      font-family: 'Amiri', serif;
+      font-size: clamp(2rem, 7.5vw, 4.1rem);
+      font-weight: 700;
+      text-align: center;
+      line-height: 1.35;
+      background: linear-gradient(90deg, #ffd6a5 0%, #ff85b3 48%, #ffe8c2 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      filter: drop-shadow(0 0 28px rgba(255, 110, 175, 0.55));
+      opacity: 0;
+      transform: translateY(18px) scale(0.94);
+      transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.95s cubic-bezier(0.22, 1, 0.36, 1);
+      pointer-events: none;
+      margin-bottom: 1.6rem;
+    }
+
+    .intro-ny-title.show {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    .intro-envelope-reveal {
+      opacity: 0;
+      transform: translateY(24px) scale(0.96);
+      transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.95s cubic-bezier(0.22, 1, 0.36, 1);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .intro-envelope-reveal.show {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
     @keyframes softPulse {
       0%, 100% { opacity: 0.72; transform: translateY(0); }
       50% { opacity: 1; transform: translateY(-3px); }
@@ -418,69 +486,59 @@
        STAGE 1: SEALED BURGUNDY VELVET ENVELOPE ("نون")
        ===================================================================== -->
   <section id="stage1" class="stage stage-active min-h-screen flex flex-col items-center justify-center px-4 py-10">
-    <div id="envelopeTrigger" class="envelope-wrapper" role="button" tabindex="0" aria-label="افتحي الظرف">
-      <div class="envelope">
-        <div class="envelope-light-beam"></div>
-        <div class="envelope-letter-peek">
-          <span class="font-amiri text-xl font-bold text-[#7c1036]">لـ نون 💕</span>
-          <span class="text-xs text-[#7c1036]/75 mt-1">رسالة من القلب</span>
-        </div>
-        <div class="envelope-pocket"></div>
-        <div class="envelope-bottom"></div>
-        <div class="gold-trim-v"></div>
-        <div class="envelope-flap"></div>
-        <div class="wax-seal">
-          <span>نون</span>
+    <div id="introEnvelopeWrap" class="intro-envelope-reveal">
+      <div id="envelopeTrigger" class="envelope-wrapper" role="button" tabindex="0" aria-label="افتحي الظرف">
+        <div class="new-year-banner" aria-live="polite">هابي نيو يير يا حبيبتي 2027 ✨💕</div>
+        <div class="envelope">
+          <div class="envelope-light-beam"></div>
+          <div class="envelope-letter-peek">
+            <span class="font-amiri text-xl font-bold text-[#7c1036]">لـ نون 💕</span>
+            <span class="text-xs text-[#7c1036]/75 mt-1">رسالة من القلب</span>
+          </div>
+          <div class="envelope-pocket"></div>
+          <div class="envelope-bottom"></div>
+          <div class="gold-trim-v"></div>
+          <div class="envelope-flap"></div>
+          <div class="wax-seal">
+            <span>نون</span>
+          </div>
         </div>
       </div>
-    </div>
 
-    <p class="hint-pulse mt-8 text-sm sm:text-base text-[#ffd6a5]/90 font-medium tracking-wide">
-      اضغطي على الظرف عشان يفتح 💌
-    </p>
+      <p class="hint-pulse mt-8 text-sm sm:text-base text-[#ffd6a5]/90 font-medium tracking-wide">
+        اضغطي على الظرف عشان يفتح 💌
+      </p>
+    </div>
   </section>
 
   <!-- =====================================================================
-       STAGE 2: SECRET WORD PASSWORD GATE (VISIBLE INPUT)
+       STAGE 2: GLASSMORPHIC PASSWORD GATE
        ===================================================================== -->
-  <section id="stage2" class="stage stage-hidden min-h-screen flex flex-col items-center justify-center px-4 py-10">
-    <div id="passwordCard" class="glass-card rounded-3xl w-full max-w-md p-7 sm:p-9 text-center">
-      <div class="w-16 h-16 mx-auto mb-5 rounded-full flex items-center justify-center bg-[#ff4da6]/15 border border-[#ffd6a5]/35 text-2xl shadow-lg">
-        💌
+  <section id="stage2" class="stage stage-hidden min-h-screen flex items-center justify-center px-4 py-10">
+    <div id="passwordCard" class="glass-card rounded-3xl w-full max-w-md p-7 sm:p-9 text-center space-y-6">
+      <div class="space-y-2">
+        <div class="text-3xl">🔐</div>
+        <h2 class="font-amiri text-2xl sm:text-3xl font-bold sunset-title">كلمة السر يا نون</h2>
+        <p class="text-sm text-[#e6cdd6]/80">اكتبي <span class="text-[#ffd6a5] font-semibold">forever</span> أو <span class="text-[#ffd6a5] font-semibold">مع بعض دايما</span> عشان تفتحي الرسالة</p>
       </div>
 
-      <h2 class="text-xl sm:text-2xl font-bold text-[#ffd6a5] mb-2 leading-relaxed">
-        اكتبي الكلمة السرية عشان الرسالة تفتح
-      </h2>
-      <p class="text-xs sm:text-sm text-[#e6cdd6]/75 mb-6">
-        سِرّ بينا إحنا الاتنين 💕
-      </p>
-
       <form id="passwordForm" class="space-y-4">
-        <div>
-          <!-- Visible secret word input while typing -->
-          <input
-            id="passwordInput"
-            type="text"
-            dir="auto"
-            autocomplete="off"
-            spellcheck="false"
-            placeholder="مع بعض دايما أو forever"
-            class="w-full text-center text-lg sm:text-xl tracking-wide rounded-2xl px-5 py-3.5 bg-[#070309]/88 border border-[#ffd6a5]/30 text-[#fff5f8] placeholder-[#e6cdd6]/35 focus:outline-none focus:border-[#ff4da6] focus:ring-2 focus:ring-[#ff4da6]/25 transition"
-          />
-        </div>
-
-        <p id="passwordError" class="text-sm font-medium text-[#ff9ab5] min-h-[24px] opacity-0 transition-opacity duration-300">
-          مش دي الكلمة.. ركزي وجربي تاني يا نون 😂💕
-        </p>
-
-        <button
-          type="submit"
-          class="btn-sunset w-full rounded-2xl py-3.5 text-base cursor-pointer"
-        >
-          افتحي الرسالة
+        <input
+          id="passwordInput"
+          type="text"
+          autocomplete="off"
+          spellcheck="false"
+          placeholder="اكتبي الكلمة السرية هنا..."
+          class="w-full px-4 py-3.5 rounded-2xl bg-[#110510]/85 border border-[#ffd6a5]/30 text-center text-[#fdf3f6] placeholder-[#e6cdd6]/45 focus:outline-none focus:border-[#ff85b3] focus:ring-2 focus:ring-[#ff4da6]/25 transition"
+        />
+        <button type="submit" class="btn-sunset w-full py-3.5 rounded-2xl text-base cursor-pointer">
+          افتحي القلب 💕
         </button>
       </form>
+
+      <p id="passwordError" class="text-sm text-[#ff85b3] opacity-0 transition-opacity duration-300">
+        مش هي دي الكلمة السرية يا حبيبتي.. جربي تاني 🤍
+      </p>
     </div>
   </section>
 
@@ -523,19 +581,31 @@
           <div class="text-right leading-relaxed">
             <p class="letter-paragraph">بصي ينون احنا بقالنا مع بعض 4 سنين الاربع سنين كانا مع بعض فيها شوفنا زعل بعض وشوفنا ضحكنا وشوفنا حاجات كتير مع بعض خلال الاربع سنين</p>
             <p class="letter-paragraph">مهما حصل بينا انتي هتفضلي اكتر واحدة انا حبيتها واكتر شخص بعتبره من عيلتي وجزء مني وانا مش ببالغ ❤️</p>
-            <p class="letter-paragraph">انا اه فاهمك وعارفك</p>
-            <p class="letter-paragraph">بس الصراحه انا بحبك بكل حاجه فيكي وعارف تعبيرات وشك</p>
-            <p class="letter-paragraph">يمكن الشعور يكون مش متبادل من ناحيتك ليا فا انا مش هجبرك علي حاجه الصراحه</p>
-            <p class="letter-paragraph">وانا فيا عيوب بردك ممكن تكون كرهتك فيا او زهقتك مني بمعني اصح</p>
-            <p class="letter-paragraph">انا بكتبلك الرساله من جوايا بجد حرفيا</p>
-            <p class="letter-paragraph">وعمري ما كنت متصنع بمشاعري قدامك</p>
-            <p class="letter-paragraph">يمكن انتي بس مش حابه اسلوبي ده معاكي او مش مريحك</p>
-            <p class="letter-paragraph">لو انتي مش مرتحالي او مش واثقه فيا قوليلي عادي</p>
-            <p class="letter-paragraph">وانا بعتبر ان انا وانتي واحد مهما حصل بينا 💕</p>
-            <p class="letter-paragraph">واانك عندي بالدنيا كلها</p>
-            <p class="letter-paragraph">حتي لو انتي مبتحبنيش او بتحبيني تعالي قوليلي</p>
-            <p class="letter-paragraph">مش حاجه غلط ولا حاجه عيب انتي بتقوليها😂😂❤️</p>
-            <p class="letter-paragraph">انا بس بكتبلك الرساله ودي بصارحك باللي جوايا</p>
+            <p class="letter-paragraph">انا بقي اتمني يكون نفس الكلام من ناحيتك بردك ينون</p>
+            <p class="letter-paragraph">وانا الصراحه نفسي تكوني معايا طول العمر انا اه بعمل اللي عليا وبحاول الصراحه عشان تبقي معايا وبعدين يروحي انا بشوفك حاجه حلوة كده حاجه تانيه غير اي حد الصراحه 😂💖</p>
+            <p class="letter-paragraph">المهم اننا نبقي جمب بعض علطول حتي في الخناقات نكون فاهمين واللي مش فاهم يقعد مع التاني يفهمه ويسمعه فهماني</p>
+            <p class="letter-paragraph">ونكون صرحه مع بعض علطول حتي لو هننفخ بعض 😂😂 </p>
+            <p class="letter-paragraph">وانا الصراحه عاوز اننا نعمل حاجات كتير سوا</p>
+            <p class="letter-paragraph">فا اتمني تكوني مرتاحه معايا والله</p>
+            <p class="letter-paragraph">واتمني تكوني بتحبيني زي ما انا كده بحبك 😂❤️</p>
+            <p class="letter-paragraph">عادي علفكرا لو رفضتيني مش هقولك حاجه ولا هغصبك ينور عيني</p>
+            <p class="letter-paragraph">انا كل اللي عاوزه اننا نفضل مكملين سوا ان شاء الله ❤️</p>
+            <p class="letter-paragraph">وهامنك امانه قدام ربنا</p>
+            <p class="letter-paragraph">لوفي اي حاجه تعالي ليا ونقعد نحل سوا</p>
+            <p class="letter-paragraph">وانا لو في حاجه هاجيلك واحكيلك بردك</p>
+            <p class="letter-paragraph">لو في حاجه من ناحيتك ليا قوليلي مافيش قوليلي بردك عادي</p>
+            <p class="letter-paragraph">احنا واحد ينون والله</p>
+            <p class="letter-paragraph">يمكن تستغربي مني بس والله انتي الوحيده اللي بتعامل معاها كده ومقدرش علي زعلك</p>
+            <p class="letter-paragraph">وبخاف عليكي الصراحه</p>
+            <p class="letter-paragraph">وخليكي دايما انا معاكي وفي صفك دايما حتي لو غلطانه</p>
+            <p class="letter-paragraph">ودايما هكون جمبك حتي لو محصلش نصيب ودي الحقيقه ينون</p>
+            <p class="letter-paragraph">يمكن اكتر حاجه حصلتلي في فترة الكليه اني قابلتك وعرفتك</p>
+            <p class="letter-paragraph">وعدينا كل الفترات اللي شوفناها</p>
+            <p class="letter-paragraph">وانتي الصراحه اجدع واحده واشطر واحده انا فعلا عرفتها في الفترة دي بجد</p>
+            <p class="letter-paragraph">وانتي اكتر واحده بنت ناس ومحترمه وده بجد والله ويسلم ايد اللي رباكي يبنت الناس</p>
+            <p class="letter-paragraph">مهما قولت الصراحه مش هيبقي كفايه ❤️</p>
+            <p class="letter-paragraph">كفايه كده مش عاوز اطول عليكي عشان شكلك مش هتصدقيني وهتعتبريني زي الكل 😂😂😂</p>
+            <p class="letter-paragraph">بس والله العظيم بكلمك من كل قلبي بجد</p>
             <p class="letter-paragraph">ومهما حصل مش هزعل منك نهائي</p>
             <p class="letter-paragraph">كل اللي طالبه منك تقرئي الرساله دي الصراحه ومتتريقيش عليها</p>
             <p class="letter-paragraph">بس كده</p>
@@ -642,6 +712,46 @@
           life: 1,
           decay: rand(0.012, 0.026),
           kind
+        });
+      }
+    }
+
+    // Intro fireworks / shamareek rockets & bursts
+    const fireworks = [];
+    const fireworkSparks = [];
+    const fwPalette = ['#ff4da6', '#ffd6a5', '#c084fc', '#ff85b3', '#ffe8c2', '#ff2a85'];
+    let introActive = true;
+    let nextRocketAt = 0;
+
+    function launchFirework(targetX = null, targetY = null) {
+      const startX = rand(bgW * 0.14, bgW * 0.86);
+      const tx = targetX ?? rand(bgW * 0.16, bgW * 0.84);
+      const ty = targetY ?? rand(bgH * 0.14, bgH * 0.48);
+      fireworks.push({
+        x: startX,
+        y: bgH + 12,
+        tx,
+        ty,
+        speed: rand(7.5, 11.5),
+        color: fwPalette[Math.floor(Math.random() * fwPalette.length)],
+        trail: []
+      });
+    }
+
+    function explodeFirework(x, y, baseColor) {
+      const count = 48;
+      for (let i = 0; i < count; i++) {
+        const angle = (i / count) * Math.PI * 2 + rand(-0.08, 0.08);
+        const speed = rand(1.8, 6.6);
+        fireworkSparks.push({
+          x,
+          y,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed,
+          color: i % 4 === 0 ? '#fff5d6' : (i % 3 === 0 ? fwPalette[Math.floor(Math.random() * fwPalette.length)] : baseColor),
+          alpha: 1,
+          decay: rand(0.013, 0.025),
+          size: rand(1.8, 3.6)
         });
       }
     }
@@ -1063,37 +1173,78 @@
         bgCtx.restore();
       }
 
-      for (let i = burstParticles.length - 1; i >= 0; i--) {
-        const b = burstParticles[i];
-        b.x += b.vx;
-        b.y += b.vy;
-        b.vy += 0.13;
-        b.vx *= 0.98;
-        b.life -= b.decay;
-        if (b.life <= 0) {
-          burstParticles.splice(i, 1);
+      // Intro Fireworks (Shamareek)
+      const now = performance.now();
+      if (introActive && now >= nextRocketAt) {
+        launchFirework();
+        if (Math.random() > 0.45) launchFirework();
+        nextRocketAt = now + rand(420, 820);
+      }
+
+      for (let i = fireworks.length - 1; i >= 0; i--) {
+        const f = fireworks[i];
+        f.trail.push({ x: f.x, y: f.y });
+        if (f.trail.length > 7) f.trail.shift();
+
+        const dx = f.tx - f.x;
+        const dy = f.ty - f.y;
+        const dist = Math.hypot(dx, dy);
+        if (dist < f.speed + 4) {
+          explodeFirework(f.tx, f.ty, f.color);
+          fireworks.splice(i, 1);
+          continue;
+        }
+        f.x += (dx / dist) * f.speed;
+        f.y += (dy / dist) * f.speed;
+
+        bgCtx.save();
+        for (let tIdx = 0; tIdx < f.trail.length; tIdx++) {
+          const pt = f.trail[tIdx];
+          bgCtx.globalAlpha = ((tIdx + 1) / f.trail.length) * 0.65;
+          bgCtx.fillStyle = '#ffd6a5';
+          bgCtx.beginPath();
+          bgCtx.arc(pt.x, pt.y, 2.1, 0, Math.PI * 2);
+          bgCtx.fill();
+        }
+        bgCtx.restore();
+      }
+
+      for (let i = fireworkSparks.length - 1; i >= 0; i--) {
+        const sp = fireworkSparks[i];
+        sp.x += sp.vx;
+        sp.y += sp.vy;
+        sp.vy += 0.085;
+        sp.vx *= 0.985;
+        sp.alpha -= sp.decay;
+        if (sp.alpha <= 0) {
+          fireworkSparks.splice(i, 1);
           continue;
         }
         bgCtx.save();
-        bgCtx.globalAlpha = b.life;
-        bgCtx.fillStyle = b.color;
-        if (b.kind === 'heart') {
-          drawHeartShape(bgCtx, b.x, b.y, b.size);
-        } else if (b.kind === 'sparkle') {
-          bgCtx.beginPath();
-          bgCtx.arc(b.x, b.y, b.size * 0.42, 0, Math.PI * 2);
-          bgCtx.fill();
-        } else {
-          bgCtx.beginPath();
-          bgCtx.ellipse(b.x, b.y, b.size * 0.72, b.size * 0.42, b.x * 0.05, 0, Math.PI * 2);
-          bgCtx.fill();
-        }
+        bgCtx.globalAlpha = Math.max(0, sp.alpha);
+        bgCtx.fillStyle = sp.color;
+        bgCtx.shadowColor = sp.color;
+        bgCtx.shadowBlur = 10;
+        bgCtx.beginPath();
+        bgCtx.arc(sp.x, sp.y, sp.size, 0, Math.PI * 2);
+        bgCtx.fill();
         bgCtx.restore();
       }
 
       requestAnimationFrame(drawBg);
     }
     requestAnimationFrame(drawBg);
+
+    // Trigger opening fireworks burst and smoothly reveal the envelope
+    setTimeout(() => {
+      launchFirework(bgW * 0.28, bgH * 0.26);
+      launchFirework(bgW * 0.72, bgH * 0.24);
+    }, 140);
+
+    setTimeout(() => {
+      document.getElementById('introEnvelopeWrap')?.classList.add('show');
+      launchFirework(bgW * 0.5, bgH * 0.2);
+    }, 1450);
 
     /* =========================================================================
        2. Stage Transitions: Rich Envelope -> Masked Password -> Main Page
@@ -1121,17 +1272,20 @@
     envelopeTrigger.addEventListener('click', () => {
       if (envelopeOpened) return;
       envelopeOpened = true;
+      introActive = false;
 
       // Golden sparkles & tiny rose petals burst right from the wax seal
       const rect = envelopeTrigger.getBoundingClientRect();
-      spawnBurst(rect.left + rect.width / 2, rect.top + rect.height * 0.52, 65, true);
+      spawnBurst(rect.left + rect.width / 2, rect.top + rect.height * 0.52, 85, true);
+      explodeFirework(rect.left + rect.width * 0.25, rect.top - 20, '#ff4da6');
+      explodeFirework(rect.left + rect.width * 0.75, rect.top - 20, '#ffd6a5');
 
       envelopeTrigger.classList.add('opening');
 
       setTimeout(() => {
         switchStage(stage1, stage2);
         setTimeout(() => passwordInput.focus(), 620);
-      }, 1250);
+      }, 1750);
     });
 
     const VALID_PASSWORDS = new Set([
@@ -1149,12 +1303,12 @@
         .replace(/\s+/g, ' ');
     }
 
-    passwordForm.addEventListener('submit', (e) => {
+    passwordForm?.addEventListener('submit', (e) => {
       e.preventDefault();
-      const normalized = normalizeSecret(passwordInput.value);
+      const normalized = normalizeSecret(passwordInput?.value || '');
 
       if (VALID_PASSWORDS.has(normalized)) {
-        passwordError.style.opacity = '0';
+        if (passwordError) passwordError.style.opacity = '0';
         spawnBurst(bgW * 0.5, bgH * 0.5, 110, true);
         setTimeout(() => {
           switchStage(stage2, stage3);
@@ -1164,10 +1318,12 @@
           }, 360);
         }, 380);
       } else {
-        passwordError.style.opacity = '1';
-        passwordCard.classList.remove('shake');
-        void passwordCard.offsetWidth;
-        passwordCard.classList.add('shake');
+        if (passwordError) passwordError.style.opacity = '1';
+        if (passwordCard) {
+          passwordCard.classList.remove('shake');
+          void passwordCard.offsetWidth;
+          passwordCard.classList.add('shake');
+        }
       }
     });
 
